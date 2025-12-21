@@ -51,9 +51,9 @@ try:
         f"mysql+mysqlconnector://{os.getenv('SQL_USER')}:{os.getenv('SQL_PASSWORD')}@{os.getenv('SQL_HOST')}/{os.getenv('SQL_DATABASE')}"
     )
     sql_chain = SQLDatabaseChain.from_llm(llm, db)
-    print("✅ Connected to SQL successfully.")
+    print(" Connected to SQL successfully.")
 except Exception as e:
-    print("❌ SQL connection failed:", e)
+    print(" SQL connection failed:", e)
     sql_chain = None
 
 
@@ -92,7 +92,7 @@ memory = ConversationBufferMemory(memory_key="chat_history", return_messages=Tru
 def answer_question(user_input: str):
     processed_input = preprocess_input(user_input)
 
-    # 1️⃣ Try Pinecone retrieval first
+    #  Trying Pinecone retrieval first
     try:
         results = retriever.get_relevant_documents(processed_input)
         if results:
@@ -102,7 +102,7 @@ def answer_question(user_input: str):
     except Exception as e:
         print("Pinecone retrieval error:", e)
 
-    # 2️⃣ Try SQL chain next
+    #  Try SQL chain next
     if sql_chain:
         try:
             sql_result = sql_chain.invoke({"query": processed_input})
@@ -113,7 +113,7 @@ def answer_question(user_input: str):
         except Exception as e:
             print("SQL chain error:", e)
 
-    # 3️⃣ Fallback to Cohere LLM
+    # Fallback to Cohere LLM
     try:
         fallback_response = fallback_chain.run(question=user_input)
         return fallback_response
