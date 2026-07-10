@@ -1,0 +1,12 @@
+langgraph
+redis
+rank-bm25
+duckduckgo-search
+cohere
+pinecone-client
+sentence-transformers
+fastapi
+uvicorn
+mysql-connector-python
+python-dotenv
+pandas

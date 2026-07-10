@@ -6,12 +6,12 @@ from pinecone import Pinecone, ServerlessSpec
 
 load_dotenv()
 
-# --------------------- Setup ---------------------
+                                                   
 PINECONE_API_KEY = os.getenv("DB_API_KEY")
 PINECONE_ENV = os.getenv("LLM_env")
 BASE_URL = "https://en.wikipedia.org"
 
-# Initialize Pinecone
+                     
 pc = Pinecone(api_key=PINECONE_API_KEY)
 index_name = "news-rag"
 
@@ -25,10 +25,10 @@ if index_name not in pc.list_indexes().names():
 
 index = pc.Index(index_name)
 
-# Embedding model
+                 
 embed_model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
-# --------------------- Functions ---------------------
+                                                       
 def fetch_wiki_content(title):
     """Fetch full Wikipedia page content in plain text with proper headers."""
     url = f"{BASE_URL}/w/api.php"
@@ -61,7 +61,7 @@ def upsert_to_pinecone(id, text, meta=None):
     index.upsert([(id, vector, meta or {"text": text})])
     print(f"Inserted {id} into Pinecone.")
 
-# --------------------- Main ---------------------
+                                                  
 def main():
     title = "Indian_Premier_League"
     content = fetch_wiki_content(title)

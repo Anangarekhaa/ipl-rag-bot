@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./ChatApp.css";
-import botAvatar from "./bot-image.jpg"; // Your bot avatar
+import botAvatar from "./bot-image.jpg"; 
 
 const ChatApp = () => {
   const [chats, setChats] = useState([
@@ -40,7 +40,7 @@ const ChatApp = () => {
   const handleSend = () => {
     if (!input.trim()) return;
 
-    // Add user message
+    
     setChats(prevChats =>
       prevChats.map(chat => {
         if (chat.id === activeChatId) {
@@ -62,7 +62,7 @@ const ChatApp = () => {
     setInput("");
     setIsTyping(true);
 
-    // 🔹 Call Flask backend instead of simulating
+    
     fetch("http://localhost:5000/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

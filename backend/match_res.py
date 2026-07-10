@@ -9,32 +9,32 @@ from tqdm import tqdm
 
 
 load_dotenv()
-# -------------------------
-# Config
-# -------------------------
+                           
+        
+                           
 PINECONE_API_KEY = os.getenv("DB_API_KEY")
 PINECONE_ENV = os.getenv("LLM_env")
 
-# Pinecone setup
+                
 pc = Pinecone(api_key=PINECONE_API_KEY)
 index_name = "news-rag"
 
 if index_name not in pc.list_indexes().names():
     pc.create_index(
         name=index_name,
-        dimension=384,   # MiniLM embeddings
+        dimension=384,                      
         metric="cosine",
         spec=ServerlessSpec(cloud="aws", region=PINECONE_ENV)
     )
 
 index = pc.Index(index_name)
 
-# Embedding model
+                 
 embed_model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
-# -------------------------
-# IPL season URLs (squad/overview pages)
-# -------------------------
+                           
+                                        
+                           
 season_urls = [
      "https://www.espncricinfo.com/series/ipl-2025-1449924/match-schedule-fixtures-and-results",
          "https://www.espncricinfo.com/series/indian-premier-league-2024-1410320/match-schedule-fixtures-and-results",
@@ -98,9 +98,9 @@ def chunk_text(text, chunk_size=200):
         chunks.append(" ".join(words[i:i+chunk_size]))
     return chunks
 
-# -------------------------
-# Main Loop
-# -------------------------
+                           
+           
+                           
 
 for season_url in season_urls:
     print(f"\n🌟 Processing season: {season_url}")

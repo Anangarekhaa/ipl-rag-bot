@@ -7,31 +7,31 @@ from pinecone import Pinecone, ServerlessSpec
 
 load_dotenv()
 
-# Pinecone API setup
+                    
 PINECONE_API_KEY = os.getenv("DB_API_KEY")
-PINECONE_ENV = os.getenv("LLM_env")  # e.g., "us-west1-gcp"
+PINECONE_ENV = os.getenv("LLM_env")                        
 
-# Initialize Pinecone client
+                            
 pc = Pinecone(api_key=PINECONE_API_KEY)
 
 index_name = "news-rag"
 
-# Create index if it doesn't exist
+                                  
 if index_name not in pc.list_indexes().names():
     pc.create_index(
         name=index_name,
-        dimension=384,   # MiniLM embeddings
+        dimension=384,                      
         metric="cosine",
         spec=ServerlessSpec(cloud="aws", region=PINECONE_ENV)
     )
 
-# Connect to the index
+                      
 index = pc.Index(index_name)
 
-# Embedding model
+                 
 embed_model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
-# Wikipedia IPL page URL
+                        
 BASE_URL = "https://en.wikipedia.org"
 IPL_PAGE = f"{BASE_URL}/wiki/Indian_Premier_League"
 
@@ -62,7 +62,7 @@ def extract_summary(url):
         return None
     soup = BeautifulSoup(html, "html.parser")
     paragraphs = soup.find_all("p")
-    summary = " ".join(p.get_text(strip=True) for p in paragraphs[:5])  # first 5 paragraphs
+    summary = " ".join(p.get_text(strip=True) for p in paragraphs[:5])                      
     return summary.strip()
 
 def upsert_to_pinecone(url, summary):

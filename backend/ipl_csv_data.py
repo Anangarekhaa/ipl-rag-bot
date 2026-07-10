@@ -13,7 +13,7 @@ db_user = os.getenv("SQL_USER")
 db_password = os.getenv("SQL_PASSWORD")
 db_name = os.getenv("SQL_DATABASE")
 
-# Connect to MySQL
+                  
 conn = mysql.connector.connect(
     host=db_host,
     user=db_user,
@@ -26,7 +26,7 @@ cursor = conn.cursor(dictionary=True)
 
 
 
-# Schema for LLM prompt
+                       
 
 schema_description = """
 Database IPLBot has these tables:
@@ -80,7 +80,7 @@ Guidelines:
 """
 
 
-#  Function to convert NL → SQL
+                               
 
 def nl_to_sql(user_question):
     prompt = f"""
@@ -102,17 +102,17 @@ Query: "{user_question}"
         },
         {
             "role": "user",
-            "content": prompt  # <- your prompt with schema + question
+            "content": prompt                                         
         }
     ],
-    temperature=0.0  # keeps it deterministic and factual
+    temperature=0.0                                      
 )
 
     sql_query = response.message.content[0].text.strip()
     return sql_query
 
 
-#  Function to run SQL
+                      
 
 def run_sql(sql_query):
     try:
@@ -122,32 +122,31 @@ def run_sql(sql_query):
         return f"SQL Error: {e}"
 
 
-#  Function to convert SQL result → NL
+                                      
 def sql_to_nl(result):
     if not result:
         return "No results found."
     if isinstance(result, str):
-        return result  # return SQL error message
+        return result                            
     sentences = []
     for row in result:
         sentences.append(", ".join([f"{k}: {v}" for k,v in row.items()]))
     return " | ".join(sentences)
 
 
-# 7️⃣ Chatbot Loop
+                  
 
 while True:
     user_input = input("You: ")
     if user_input.lower() == "exit":
         break
 
-    # Convert NL → SQL
+                      
     sql_query = nl_to_sql(user_input)
     print(f"[DEBUG] SQL Query: {sql_query}")
 
-    # Run SQL
+             
     result = run_sql(sql_query)
-
-    # Convert result → NL
+                         
     answer = sql_to_nl(result)
     print(f"Bot: {answer}")
